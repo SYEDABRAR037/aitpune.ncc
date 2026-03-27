@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CADET PORTAL | 2 Maharashtra Bn NCC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy:#0A2540; --navy2:#1E3A5F; --blue:#2563EB; --blue-lt:#EFF6FF;
+            --saffron:#FF9933; --green:#138808; --white:#FFFFFF;
+            --bg:#F8FAFC; --g100:#F1F5F9; --g200:#E2E8F0; --g400:#94A3B8; --g600:#475569; --g800:#1E293B;
+            --shadow:0 2px 12px rgba(10,37,64,0.1);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--g800);display:flex;min-height:100vh;}
+        
+        .sidebar{width:250px;min-height:100vh;background:var(--navy);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;}
+        .sb-brand{padding:22px 20px;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:12px;}
+        .sb-brand h2{font-family:'Oswald',sans-serif;font-size:1rem;color:white;letter-spacing:1px;color:var(--saffron);}
+        .sb-nav{flex:1;padding:16px 0;overflow-y:auto;}
+        .sb-label{font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.3);padding:10px 20px;margin-top:5px;}
+        .nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;color:rgba(255,255,255,0.5);cursor:pointer;transition:0.2s;font-size:0.88rem;margin:1px 12px;border-radius:8px;}
+        .nav-item:hover{background:rgba(255,255,255,0.05);color:white;}
+        .nav-item.active{background:var(--blue);color:white;}
+        .logout-btn{width:100%;padding:10px;background:#DC2626;border:none;color:white;border-radius:8px;cursor:pointer;font-weight:700;}
+
+        .main{margin-left:250px;flex:1;display:flex;flex-direction:column;}
+        .topbar{background:white;padding:0 28px;height:65px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--g200);box-shadow:var(--shadow);}
+        .page{padding:28px;display:none;animation:fadeIn 0.3s ease;}
+        .page.active{display:block;}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+        
+        .card{background:white;border-radius:14px;border:1px solid var(--g200);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+        .card-head{padding:18px 22px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--navy);}
+        .card-body{padding:22px;}
+        .stat-card{background:white;padding:20px;border-radius:14px;border:1px solid var(--g200);display:flex;align-items:center;gap:14px;}
+        .si{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+        .si-blue{background:#EFF6FF;color:var(--blue);} .si-green{background:#F0FDF4;color:#16a34a;} .si-orange{background:#FFF7ED;color:var(--saffron);}
+        
+        table{width:100%;border-collapse:collapse;}
+        th{text-align:left;padding:12px 14px;font-size:.7rem;color:var(--g400);text-transform:uppercase;background:var(--g100);}
+        td{padding:12px 14px;font-size:.85rem;border-bottom:1px solid var(--g100);}
+        .ring-wrap{position:relative;width:100px;height:100px;}
+        .ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+        .btn-primary{padding:10px 20px;background:var(--blue);color:white;border:none;border-radius:8px;cursor:pointer;font-weight:700;}
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sb-brand">
+        <img src="ncc_logo.png" style="width:40px;height:40px;background:white;border-radius:50%;padding:2px;">
+        <div><h2>CADET PORTAL</h2><span>2 Mah Bn · AIT Pune</span></div>
+    </div>
+    <nav class="sb-nav">
+        <div class="sb-label">Overview</div>
+        <div class="nav-item active" onclick="showPage('dashboard', this)"><i class="fa-solid fa-house"></i> Main Dashboard</div>
+        <div class="nav-item" onclick="showPage('attendance', this)"><i class="fa-solid fa-check-double"></i> Fall-In Records</div>
+        <div class="nav-item" onclick="showPage('profile', this)"><i class="fa-solid fa-user-gear"></i> Profile & QR Identity</div>
+        <div class="nav-item" onclick="showPage('enrollments', this)"><i class="fa-solid fa-file-invoice"></i> Enrollment Status</div>
+        <div class="nav-item" onclick="showPage('leave', this)"><i class="fa-solid fa-calendar-times"></i> Leave Requests</div>
+        
+        <div class="sb-label">Support & Ops</div>
+        <div class="nav-item" onclick="showPage('notices', this)"><i class="fa-solid fa-bullhorn"></i> Broadcast Notices</div>
+        <div class="nav-item" onclick="showPage('camps', this)"><i class="fa-solid fa-tent"></i> Camp Management</div>
+        <div class="nav-item" onclick="showPage('tasks', this)"><i class="fa-solid fa-list-check"></i> Task Duty List</div>
+        <div class="nav-item" onclick="showPage('feedback', this)"><i class="fa-solid fa-headset"></i> Send Inquiry</div>
+    </nav>
+    <div style="padding:20px;"><button class="logout-btn" onclick="localStorage.removeItem('cadetData');window.location.href='index.html'">Logout</button></div>
+</aside>
+
+<main class="main">
+    <header class="topbar">
+        <h3 id="displayTitle">CADET TERMINAL | <span>OVERVIEW</span></h3>
+        <div id="topName" style="font-weight:700;color:var(--navy);">CADET</div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+        <div style="background:linear-gradient(135deg, var(--navy), var(--navy2)); border-radius:18px; padding:30px; color:white; margin-bottom:25px; display:flex; justify-content:space-between; align-items:center;">
+            <div><h1 style="font-family:'Oswald',sans-serif;font-size:2rem;letter-spacing:1px;">JAI HIND, <span id="greetName" style="color:var(--saffron);">CADET</span>!</h1><p>2 Maharashtra Battalion Headquarters | AIT Pune</p></div>
+            <div style="text-align:center; background:rgba(255,255,255,0.1); padding:15px; border-radius:15px;"><p style="font-size:.7rem;color:var(--saffron);font-weight:700;">DRILL SCORE</p><h2 id="statDrillBanner">00 / 10</h2></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+            <div class="stat-card"><div class="si si-blue"><i class="fa-solid fa-clipboard-user"></i></div><div><p style="font-size:.75rem;">Attendance</p><h3 id="statAttPct">0%</h3></div></div>
+            <div class="stat-card"><div class="si si-green"><i class="fa-solid fa-tent"></i></div><div><p style="font-size:.75rem;">Camps Attended</p><h3 id="statCamps">0</h3></div></div>
+            <div class="stat-card"><div class="si si-orange"><i class="fa-solid fa-medal"></i></div><div><p style="font-size:.75rem;">Certificates</p><h3 id="statCerts">0</h3></div></div>
+            <div class="stat-card"><div class="si si-purple" style="background:#FAF5FF;color:#9333ea;"><i class="fa-solid fa-award"></i></div><div><p style="font-size:.75rem;">Drill Performance</p><h3 id="statDrill">0/10</h3></div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:25px;">
+            <div class="card"><div class="card-head">Eligibility for B/C Exam</div><div class="card-body">
+                <div style="display:flex;align-items:center;gap:30px;">
+                    <div class="ring-wrap"><svg width="100" height="100"><circle cx="50" cy="50" r="42" stroke="#E2E8F0" stroke-width="10" fill="none"/><circle id="ringProgress" cx="50" cy="50" r="42" stroke="var(--blue)" stroke-width="10" fill="none" stroke-dasharray="264" stroke-dashoffset="264" stroke-linecap="round" style="transition:0.8s;"/></svg><div class="ring-center"><h3 id="ringPct">0%</h3></div></div>
+                    <div><p style="font-size:.85rem;font-weight:700;">75% Attendance Required</p><p id="eligMsg" style="font-size:.75rem;color:var(--g400);margin-top:5px;">Mission Records synchronized.</p></div>
+                </div>
+            </div></div>
+            <div class="card"><div class="card-head">Latest Broadcast Notice</div><div id="latestNotice" class="card-body"><p style="color:var(--g400);">No urgent battalion notices.</p></div></div>
+        </div>
+    </div>
+
+    <!-- PROFILE & QR -->
+    <div id="page-profile" class="page">
+        <div style="display:grid;grid-template-columns:1fr 400px;gap:25px;">
+            <div class="card"><div class="card-head">Cadet Identity Profile</div><div class="card-body">
+                <div style="display:flex;gap:30px;align-items:center;margin-bottom:20px;">
+                    <div style="width:80px;height:80px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:800;" id="profileAv">C</div>
+                    <div><h2 id="profileName">Cadet Name</h2><p id="profileReg" style="color:var(--blue);font-weight:800;">REG NO —</p></div>
+                </div>
+                <table><tr><td style="color:var(--g400);">Email Terminal</td><td id="profileEmail">—</td></tr><tr><td style="color:var(--g400);">Current Rank</td><td id="profileRank">CADET</td></tr><tr><td style="color:var(--g400);">Unit Headquarters</td><td>2 Maharashtra Bn NCC, Pune</td></tr></table>
+            </div></div>
+            <div class="card"><div class="card-head">Digital Fall-In Token (QR)</div><div class="card-body" style="text-align:center;">
+                <!-- Schedule Status Badge -->
+                <div id="schedStatus" style="background:var(--blue-lt);padding:12px;border-radius:12px;margin-bottom:20px;display:flex;align-items:center;gap:15px;text-align:left;border:1px solid var(--blue);">
+                    <div id="dayCircle" style="width:40px;height:40px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;">FRI</div>
+                    <div>
+                        <p style="font-size:0.65rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;">Brigade Schedule Status</p>
+                        <h4 id="todayFull" style="font-size:0.85rem;color:var(--navy);font-family:'Oswald',sans-serif;">FRIDAY · 27 MARCH</h4>
+                    </div>
+                </div>
+                <div id="qrContainer" style="background:white;padding:15px;border:2px solid var(--navy);border-radius:15px;display:inline-block;position:relative;">
+                    <img id="qrImg" src="" style="width:160px;height:160px;">
+                    <div id="qrLock" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,0.95);flex-direction:column;align-items:center;justify-content:center;padding:10px;border-radius:15px;">
+                        <i class="fa-solid fa-lock fa-3x" style="color:var(--g400);margin-bottom:10px;"></i>
+                        <p id="qrLockMsg" style="font-size:0.75rem;font-weight:700;color:var(--navy);">TOKEN LOCKED</p>
+                    </div>
+                </div>
+                <p id="qrSubText" style="font-size:.7rem;color:var(--g400);margin-top:15px;">SCAN AT PARADE GROUND FOR ATTENDANCE</p>
+                <button class="btn-primary" style="margin-top:15px;width:100%;" onclick="refreshQR()"><i class="fa-solid fa-sync"></i> Refresh Identity Token</button>
+            </div></div>
+        </div>
+    </div>
+
+    <!-- LEAVE REQUESTS -->
+    <div id="page-leave" class="page">
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:30px;">
+            <div class="card" style="box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid var(--g200);">
+                <div class="card-head" style="background: var(--navy); color: white; border-radius: 12px 12px 0 0; padding: 18px 25px;">
+                    <i class="fa-solid fa-paper-plane" style="margin-right:10px; opacity:0.8;"></i> Apply for Authorized Absence
+                </div>
+                <div class="card-body" style="padding: 30px;">
+                    <form onsubmit="applyLeave(event)">
+                        <div class="fm-group" style="margin-bottom:20px;">
+                            <label style="font-weight:800; color:var(--navy); font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; display:block;">Selection Criteria (Reason)</label>
+                            <select id="lvType" style="width:100%; padding:12px; border:2px solid var(--g200); border-radius:10px; font-weight:600; font-family:'Inter', sans-serif;">
+                                <option value="Exams">Academic Examinations</option>
+                                <option value="Medical Reasons">Medical / Health Emergency</option>
+                                <option value="Others">Other (Special Circumstances)</option>
+                            </select>
+                        </div>
+                        
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;">
+                            <div class="fm-group">
+                                <label style="font-weight:800; color:var(--navy); font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; display:block;">Deployment From</label>
+                                <input type="date" id="lvFrom" style="width:100%; padding:12px; border:2px solid var(--g200); border-radius:10px; font-weight:600;">
+                            </div>
+                            <div class="fm-group">
+                                <label style="font-weight:800; color:var(--navy); font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; display:block;">Deployment To</label>
+                                <input type="date" id="lvTo" style="width:100%; padding:12px; border:2px solid var(--g200); border-radius:10px; font-weight:600;">
+                            </div>
+                        </div>
+
+                        <div class="fm-group" style="margin-bottom:25px;">
+                            <label style="font-weight:800; color:var(--navy); font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; display:block;">Detailed Justification</label>
+                            <textarea id="lvReason" placeholder="Provide a brief explanation for the Group Headquarter..." style="width:100%; padding:15px; border:2px solid var(--g200); border-radius:10px; min-height:110px; font-family:'Inter', sans-serif; resize:none;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width:100%; padding:15px; font-size:1rem; letter-spacing:1px; background:var(--navy); border:none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+                            SUBMIT TO BATTALION COMMAND
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--g200); overflow:hidden;">
+                <div class="card-head" style="background:var(--g100); color:var(--navy); border-bottom:1px solid var(--g200);">
+                    <i class="fa-solid fa-clock-rotate-left" style="margin-right:10px;"></i> Mission Absence Records
+                </div>
+                <div class="card-body" id="lvHistory" style="padding:0;">
+                    <table style="width:100%; border-collapse: collapse;">
+                        <thead style="background:var(--g100);">
+                            <tr>
+                                <th style="padding:15px; text-align:left; font-size:0.7rem; text-transform:uppercase; color:var(--g400);">Category</th>
+                                <th style="padding:15px; text-align:left; font-size:0.7rem; text-transform:uppercase; color:var(--g400);">Mission Window</th>
+                                <th style="padding:15px; text-align:center; font-size:0.7rem; text-transform:uppercase; color:var(--g400);">HQ Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lvHistoryBody">
+                            <!-- Leave history items will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTHER PAGES -->
+    <div id="page-attendance" class="page"><div class="card"><div class="card-head">Mission Attendance Records</div><div class="card-body" style="padding:0;"><table><thead><tr><th>Mission Date</th><th>Status</th><th>Parade Type</th></tr></thead><tbody id="attBody"></tbody></table></div></div></div>
+    <div id="page-enrollments" class="page"><div class="card"><div class="card-head">Battalion Enrollment Status</div><div class="card-body" style="text-align:center;padding:50px;"><i class="fa-solid fa-id-card fa-5x" style="color:#eee;margin-bottom:20px;"></i><h3 id="enrollStatusText">ACTIVE PLATOWN MEMBER</h3><p style="color:var(--g400);">You are a verified member of 2 Maharashtra Bn NCC.</p></div></div></div>
+    
+    <div id="page-notices" class="page"><div class="section-title">Broadcast Notices</div><div id="fullNotices" class="grid2" style="margin-top:20px;"></div></div>
+    <div id="page-camps" class="page"><div class="section-title">Camp Management</div><p style="color:#666;">No active camp nominations found.</p></div>
+    <div id="page-tasks" class="page"><div class="section-title">Task Duty List</div><p style="color:#666;">You have no assigned battalion duties for today.</p></div>
+    <div id="page-feedback" class="page">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:30px;">
+            <div class="card" style="box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+                <div class="card-head" style="background:var(--navy); color:white;">
+                    <i class="fa-solid fa-headset" style="margin-right:10px;"></i> Send Inquiry To ANO
+                </div>
+                <div class="card-body" style="padding:30px;">
+                    <p style="font-size:0.85rem; color:var(--g400); margin-bottom:20px;">Use this secure terminal to report sizing issues, attendance discrepancies, or training grievances directly to the Battalion Command.</p>
+                    <textarea id="enqMsg" placeholder="Describe your inquiry in detail (e.g., 'Requesting size 9 Drill Boots' or 'Attendance missing for 24th March')..." style="width:100%; height:150px; padding:15px; border-radius:12px; border:2px solid var(--g200); background:var(--g100); font-family:inherit; resize:none;"></textarea>
+                    <button class="btn-primary" onclick="submitEnquiry()" style="margin-top:20px; width:100%; padding:15px; border:none; background:var(--navy); transition: 0.3s;">
+                        TRANSMIT INQUIRY TO COMMANDER
+                    </button>
+                </div>
+            </div>
+
+            <div class="card" style="border:1px solid var(--g200);">
+                <div class="card-head" style="background:var(--g100); color:var(--navy);">
+                    <i class="fa-solid fa-clipboard-list" style="margin-right:10px;"></i> Communication Registry
+                </div>
+                <div class="card-body" style="padding:0;">
+                    <div id="enqHistory" style="max-height:400px; overflow-y:auto;">
+                        <p style="padding:20px; text-align:center; color:var(--g400); font-size:0.8rem;">Retrieving mission correspondence...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script>
+    let cadet = JSON.parse(localStorage.getItem('cadetData')) || {};
+    if(!cadet.email) window.location.href = 'login.html';
+
+    function showPage(id, item) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById('page-'+id).classList.add('active'); if(item) item.classList.add('active');
+        document.getElementById('displayTitle').innerHTML = `CADET TERMINAL | <span>${id.toUpperCase()}</span>`;
+    }
+
+    function initDash() {
+        const now = new Date();
+        const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        
+        document.getElementById('dayCircle').innerText = days[now.getDay()];
+        document.getElementById('todayFull').innerText = `${now.toLocaleDateString('en-GB', {weekday:'long'}).toUpperCase()} · ${now.getDate()} ${months[now.getMonth()]}`;
+        
+        document.getElementById('topName').innerText = cadet.name.split(' ')[0];
+        document.getElementById('greetName').innerText = cadet.name.toUpperCase();
+        document.getElementById('profileName').innerText = cadet.name;
+        document.getElementById('profileReg').innerText = cadet.reg_no;
+        document.getElementById('profileEmail').innerText = cadet.email;
+        document.getElementById('profileAv').innerText = cadet.name[0];
+        document.getElementById('statDrillBanner').innerText = `${cadet.drill_marks || 0} / 10`;
+        document.getElementById('statDrill').innerText = `${cadet.drill_marks || 0}/10`;
+        document.getElementById('statCamps').innerText = cadet.camp_count || 0;
+        document.getElementById('statCerts').innerText = cadet.cert_count || 0;
+        refreshQR(); loadAttendance(); loadLeaves(); loadNotices(); loadEnquiries();
+    }
+
+    async function submitEnquiry() {
+        const msg = document.getElementById('enqMsg').value;
+        if(!msg) return alert("Please specify the mission inquiry.");
+        
+        const payload = { 
+            name: cadet.name,
+            email: cadet.email,
+            reg_no: cadet.reg_no,
+            message: msg
+        };
+
+        const res = await fetch('/api/enquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        
+        if(res.ok) {
+            alert("Inquiry successfully transmitted to HQ.");
+            document.getElementById('enqMsg').value = '';
+            loadEnquiries();
+        }
+    }
+
+    async function loadEnquiries() {
+        const res = await fetch(`/api/cadet/enquiries?email=${cadet.email}`);
+        const data = await res.json();
+        const hist = document.getElementById('enqHistory');
+        
+        if (data.length === 0) {
+            hist.innerHTML = '<p style="padding:20px; text-align:center; color:var(--g400); font-size:0.8rem;">No active inquiries found in current registry.</p>';
+            return;
+        }
+
+        hist.innerHTML = data.map(q => `
+            <div style="padding:15px; border-bottom:1px solid var(--g200); background:white;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <span style="font-size:0.65rem; font-weight:800; color:var(--blue);">${q.date}</span>
+                    <span style="font-size:0.6rem; padding:2px 8px; border-radius:10px; background:var(--g100); color:var(--g400); font-weight:800; text-transform:uppercase;">${q.status}</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--navy); line-height:1.4;">${q.message}</p>
+            </div>
+        `).join('');
+    }
+
+    async function refreshQR() {
+        try {
+            const res = await fetch('/api/attendance/session');
+            const data = await res.json();
+            
+            const qrLock = document.getElementById('qrLock');
+            const qrImg = document.getElementById('qrImg');
+            const qrLockMsg = document.getElementById('qrLockMsg');
+            const qrSubText = document.getElementById('qrSubText');
+
+            if (data.active) {
+                // SESSION IS LIVE -> UNLOCK QR (PRIORITY)
+                qrLock.style.display = 'none';
+                qrSubText.innerText = "SCAN AT PARADE GROUND FOR ATTENDANCE";
+                const qrContent = `NCC|${cadet.reg_no}|${cadet.email}|${new Date().toLocaleDateString()}|${data.session_token}`;
+                new QRious({ element: qrImg, value: qrContent, size: 200 });
+                return;
+            }
+
+            if (!data.is_allowed_day) {
+                // NOT FRIDAY/SATURDAY & NO ACTIVE SESSION
+                qrLock.style.display = 'flex';
+                qrLockMsg.innerText = "NEXT FALL-IN: FRI/SAT";
+                qrSubText.innerText = "QR generation is restricted to training days unless started by ANO.";
+                return;
+            }
+
+            // FRIDAY/SATURDAY BUT SESSION NOT YET STARTED
+            qrLock.style.display = 'flex';
+            qrLockMsg.innerText = "SESSION NOT STARTED";
+            qrSubText.innerText = "Waiting for ANO to initiate Fall-In session.";
+        } catch (e) {
+            console.error("QR Sync Failed:", e);
+        }
+    }
+
+    async function applyLeave(e) {
+        e.preventDefault();
+        const data = { cadet_name: cadet.name, cadet_email: cadet.email, reg_no: cadet.reg_no, leave_type: document.getElementById('lvType').value, from_date: document.getElementById('lvFrom').value, to_date: document.getElementById('lvTo').value, reason: document.getElementById('lvReason').value, status: 'Pending' };
+        await fetch('/api/leave', { method:'POST', body:JSON.stringify(data), headers:{'Content-Type':'application/json'} });
+        alert("Leave Request Sent to HQ."); e.target.reset(); loadLeaves();
+    }
+
+    async function loadLeaves() {
+        const res = await fetch('/api/admin/data'); const d = await res.json();
+        const myLeaves = d.leaves.filter(l => l.cadet_email === cadet.email);
+        document.getElementById('lvHistoryBody').innerHTML = myLeaves.map(l => `<tr><td>${l.leave_type}</td><td>${l.from_date}</td><td><span style="color:${l.status==='Approved'?'green':'orange'};font-weight:700;">${l.status||'Pending'}</span></td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;padding:20px;">No leave history.</td></tr>';
+    }
+
+    async function loadAttendance() {
+        const res = await fetch(`/api/attendance?email=${cadet.email}`); const d = await res.json();
+        document.getElementById('statAttPct').innerText = d.percentage + '%';
+        document.getElementById('ringPct').innerText = d.percentage + '%';
+        const offset = 264 - (264 * d.percentage / 100); document.getElementById('ringProgress').style.strokeDashoffset = offset;
+        document.getElementById('attBody').innerHTML = d.records.map(r => `<tr><td>${r.parade_date}</td><td><span style="color:${r.status==='Present'?'green':'red'};font-weight:700;">${r.status}</span></td><td>Fallen-In</td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;padding:20px;">No mission records found.</td></tr>';
+    }
+
+    async function loadNotices() {
+        const res = await fetch('/api/notices'); const d = await res.json();
+        if(d.notices.length > 0) {
+            document.getElementById('latestNotice').innerHTML = `<div style="background:var(--blue-lt);padding:15px;border-left:4px solid var(--blue);border-radius:10px;"><strong>${d.notices[0].date}</strong><p style="margin-top:5px;">${d.notices[0].message}</p></div>`;
+            document.getElementById('fullNotices').innerHTML = d.notices.map(n => `<div class="card"><div class="card-body"><strong>${n.date}</strong><p>${n.message}</p></div></div>`).join('');
+        }
+    }
+
+    initDash();
+</script>
+</body>
+</html>

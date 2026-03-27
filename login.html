@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration & Login - NCC Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.7)), url('https://images.unsplash.com/photo-1544383187-54b6d4dbdc6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-container { background: var(--white); width: 100%; max-width: 500px; border-radius: 12px; box-shadow: var(--shadow-lg); overflow: hidden; position: relative; }
+        .auth-header { background: var(--primary-green); color: var(--white); text-align: center; padding: 30px 20px; }
+        .auth-header i { font-size: 3rem; color: var(--gold); margin-bottom: 15px; }
+        .auth-header h2 { margin: 0; color: var(--white); font-family: 'Oswald', sans-serif; letter-spacing: 1px; }
+        .auth-body { padding: 40px 30px; position: relative; }
+        .auth-form { display: none; animation: fadeIn 0.4s ease; }
+        .auth-form.active { display: block; }
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-group i { position: absolute; top: 15px; left: 15px; color: var(--muted-text); }
+        .form-group input, .form-group select { width: 100%; padding: 12px 15px 12px 45px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; font-family: 'Inter', sans-serif; background: var(--light-bg); transition: var(--transition); }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary-green); outline: none; background: var(--white); box-shadow: 0 0 0 3px rgba(59, 77, 43, 0.1); }
+        .btn-auth { width: 100%; padding: 15px; background: var(--primary-green); color: var(--white); border: none; border-radius: 6px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: var(--transition); font-family: 'Inter', sans-serif; text-transform: uppercase; }
+        .btn-auth:hover { background: var(--secondary-green); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .auth-switch { text-align: center; margin-top: 25px; font-size: 0.95rem; color: var(--muted-text); }
+        .auth-switch a { color: var(--primary-green); font-weight: 600; text-decoration: underline; cursor: pointer; }
+        .back-home { position: absolute; top: 20px; left: 20px; color: var(--white); font-size: 1.5rem; opacity: 0.8; transition: var(--transition); }
+        .admin-note { text-align: center; margin-top: 15px; font-size: 0.8rem; color: #888; }
+        #recoveryResult { margin-top:20px; padding:15px; background: #f8fafc; border-radius:8px; display:none; border:1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i></a>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h2>NCC SECURE PORTAL</h2>
+            <p style="margin-top: 5px; font-size: 0.9rem; opacity: 0.8;">Cadet & Admin Authentication</p>
+        </div>
+
+        <div class="auth-body">
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-auth">Secure Login</button>
+                
+                <div class="auth-switch">
+                    New Cadet? <a onclick="toggleAuth('register')">Register here</a><br>
+                    <a onclick="toggleAuth('forgot')" style="margin-top:8px; display:inline-block; font-size:0.85rem; opacity:0.7;">Forgot Details?</a>
+                </div>
+                <div class="admin-note">(Admin: admin@ncc.in / ncc123)</div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group"><i class="fa-solid fa-user"></i><input type="text" id="regName" placeholder="Full Name" required></div>
+                <div class="form-group"><i class="fa-solid fa-id-card"></i><input type="text" id="regNo" placeholder="Regimental No. (e.g. MH21SDA...)" required></div>
+                <div class="form-group"><i class="fa-solid fa-envelope"></i><input type="email" id="regEmail" placeholder="Email Address" required></div>
+                <div class="form-group"><i class="fa-solid fa-lock"></i><input type="password" id="regPassword" placeholder="Create Password" required></div>
+                <button type="submit" class="btn-auth">Join Army Wing — NCC</button>
+                <div class="auth-switch">Already registered? <a onclick="toggleAuth('login')">Login here</a></div>
+            </form>
+
+            <!-- Forgot Details Form -->
+            <form id="forgotForm" class="auth-form">
+                <div style="margin-bottom: 20px; color: #0A2540; font-weight: 600; font-size:0.9rem; text-align:center;">
+                    Recover your Regimental No. and Rank using your registered email.
+                </div>
+                <div class="form-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="forgotEmail" placeholder="Registered Email Address" required>
+                </div>
+                <button type="submit" class="btn-auth">Recover Details</button>
+                
+                <div id="recoveryResult">
+                    <p style="font-size:0.8rem; color:#64748b;">Recovery Successful:</p>
+                    <h4 id="recName" style="color:#0A2540; margin:5px 0;">-</h4>
+                    <p style="font-size:0.85rem;"><strong>Reg No:</strong> <span id="recNo" style="color:#138808; font-weight:700;">-</span></p>
+                    <p style="font-size:0.85rem;"><strong>Rank:</strong> <span id="recRank">-</span></p>
+                </div>
+
+                <div class="auth-switch">Remembered? <a onclick="toggleAuth('login')">Back to Login</a></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleAuth(type) {
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            if (type === 'register') document.getElementById('registerForm').classList.add('active');
+            else if (type === 'forgot') {
+                document.getElementById('forgotForm').classList.add('active');
+                document.getElementById('recoveryResult').style.display = 'none';
+            }
+            else document.getElementById('loginForm').classList.add('active');
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            try {
+                const res = await fetch('/api/login', { method: 'POST', body: JSON.stringify({ email, password }), headers: { 'Content-Type': 'application/json' } });
+                const result = await res.json();
+                if (result.success) {
+                    if (result.role === 'admin') window.location.href = 'admin.html';
+                    else { localStorage.setItem('cadetData', JSON.stringify(result.data)); window.location.href = 'dashboard.html'; }
+                } else alert(result.message);
+            } catch(err) { alert("Critical server connection failure."); }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const reg_no = document.getElementById('regNo').value;
+            const email = document.getElementById('regEmail').value;
+            try {
+                const res = await fetch('/api/register', { method: 'POST', body: JSON.stringify({ name, reg_no, email, wing:'army' }), headers: { 'Content-Type': 'application/json' } });
+                const result = await res.json();
+                if (result.success) {
+                    localStorage.setItem('cadetData', JSON.stringify({ name, reg_no, email, wing:'army', rank:'CDT' }));
+                    window.location.href = 'dashboard.html';
+                } else alert(result.message);
+            } catch(err) { alert('Database connection failed.'); }
+        });
+
+        document.getElementById('forgotForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+            try {
+                const res = await fetch('/api/forgot-details', { method:'POST', body:JSON.stringify({email}), headers:{'Content-Type':'application/json'} });
+                const result = await res.json();
+                if(result.success) {
+                    document.getElementById('recName').innerText = result.data.name;
+                    document.getElementById('recNo').innerText = result.data.reg_no;
+                    document.getElementById('recRank').innerText = result.data.rank;
+                    document.getElementById('recoveryResult').style.display = 'block';
+                } else alert(result.message);
+            } catch(e) { alert('Recovery failed. Check connection.'); }
+        });
+    </script>
+</body>
+</html>

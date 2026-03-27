@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>NCC Fall-In Scanner | AIT Pune</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        :root {
+            --navy:#0A2540; --blue:#2563EB; --green:#16a34a;
+            --red:#dc2626; --orange:#f59e0b; --white:#fff; --g100:#F1F5F9;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--navy);color:white;min-height:100vh;display:flex;flex-direction:column;}
+
+        /* HEADER */
+        .header{padding:16px 20px;background:rgba(0,0,0,.25);display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.1);}
+        .header img{width:38px;height:38px;object-fit:contain;border-radius:50%;background:white;padding:2px;}
+        .header h1{font-family:'Oswald',sans-serif;font-size:1.05rem;letter-spacing:.5px;}
+        .header p{font-size:.72rem;color:rgba(255,255,255,.45);}
+
+        /* SESSION PANEL */
+        .session-panel{padding:16px 20px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.08);}
+        .session-status{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+        .dot{width:10px;height:10px;border-radius:50%;background:#dc2626;flex-shrink:0;}
+        .dot.active{background:#16a34a;box-shadow:0 0 8px #16a34a;}
+        .session-status span{font-size:.88rem;font-weight:600;}
+        .session-token{background:rgba(255,255,255,.08);border-radius:8px;padding:10px 14px;font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:12px;word-break:break-all;}
+        .session-token strong{color:white;font-size:1.1rem;letter-spacing:2px;}
+        .btn-row{display:flex;gap:8px;}
+        .btn-s{flex:1;padding:10px;border:none;border-radius:8px;font-weight:700;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;}
+        .btn-start{background:var(--green);color:white;}
+        .btn-close{background:var(--red);color:white;}
+        .btn-start:disabled,.btn-close:disabled{opacity:.4;cursor:not-allowed;}
+        select.sess-type{width:100%;padding:9px 12px;border-radius:7px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:white;font-size:.85rem;margin-bottom:10px;}
+        select.sess-type option{background:#0A2540;}
+
+        /* SCANNER BOX */
+        .scanner-wrap{padding:16px 20px;}
+        .scanner-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.4);margin-bottom:10px;}
+        #reader{border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.12);}
+        #reader video{border-radius:12px;}
+
+        /* RESULT CARD */
+        .result-card{margin:0 20px 16px;border-radius:14px;padding:16px 18px;display:none;flex-direction:column;gap:6px;}
+        .result-card.success{background:linear-gradient(135deg,#14532d,#166534);border:2px solid #22c55e;display:flex;}
+        .result-card.error{background:linear-gradient(135deg,#7f1d1d,#991b1b);border:2px solid #f87171;display:flex;}
+        .result-card.warning{background:linear-gradient(135deg,#78350f,#92400e);border:2px solid #fbbf24;display:flex;}
+        .result-icon{font-size:2rem;margin-bottom:4px;}
+        .result-name{font-size:1.3rem;font-weight:800;font-family:'Oswald',sans-serif;letter-spacing:1px;}
+        .result-msg{font-size:.84rem;color:rgba(255,255,255,.75);}
+        .result-badge{background:rgba(255,255,255,.15);border-radius:6px;padding:4px 10px;font-size:.75rem;font-weight:700;align-self:flex-start;margin-top:4px;}
+
+        /* LOG */
+        .log-section{padding:0 20px 24px;}
+        .log-label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.4);margin-bottom:10px;}
+        .log-list{display:flex;flex-direction:column;gap:7px;max-height:250px;overflow-y:auto;}
+        .log-item{background:rgba(255,255,255,.06);border-radius:9px;padding:10px 14px;display:flex;align-items:center;gap:10px;border-left:3px solid #22c55e;}
+        .log-item.absent-log{border-left-color:#f87171;}
+        .log-item-name{font-size:.86rem;font-weight:700;flex:1;}
+        .log-item-time{font-size:.72rem;color:rgba(255,255,255,.4);}
+        .log-count{font-size:.82rem;color:rgba(255,255,255,.5);text-align:center;margin-top:8px;}
+
+        /* STATS STRIP */
+        .stats-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 20px 14px;}
+        .stat-chip{background:rgba(255,255,255,.07);border-radius:9px;padding:10px;text-align:center;}
+        .stat-chip h2{font-size:1.6rem;font-weight:800;line-height:1;}
+        .stat-chip p{font-size:.65rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+        .stat-chip.green h2{color:#4ade80;}
+        .stat-chip.red h2{color:#f87171;}
+        .stat-chip.blue h2{color:#93c5fd;}
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="ncc_logo.png" alt="NCC">
+    <div>
+        <h1>NCC FALL-IN SCANNER</h1>
+        <p id="headerDate">AIT Pune · Loading date...</p>
+    </div>
+</div>
+
+<!-- SESSION CONTROL PANEL -->
+<div class="session-panel">
+    <div class="session-status">
+        <div class="dot" id="sessionDot"></div>
+        <span id="sessionStatusText">Checking session...</span>
+    </div>
+
+    <select class="sess-type" id="paradeType">
+        <option value="Parade">Parade (Saturday Fall-In)</option>
+        <option value="Parade">Friday Parade</option>
+        <option value="Lecture">Lecture</option>
+        <option value="Camp">Camp</option>
+        <option value="Special Event">Special Event</option>
+    </select>
+
+    <div class="session-token" id="tokenDisplay">Token: —</div>
+
+    <div class="btn-row">
+        <button class="btn-s btn-start" id="btnStart" onclick="startSession()">
+            <i class="fa-solid fa-flag"></i> Start Fall-In
+        </button>
+        <button class="btn-s btn-close" id="btnClose" onclick="closeSession()" disabled>
+            <i class="fa-solid fa-flag-checkered"></i> Close & Mark Absent
+        </button>
+    </div>
+</div>
+
+<!-- LIVE STATS -->
+<div class="stats-strip" style="margin-top:14px;">
+    <div class="stat-chip green"><h2 id="statPresent">0</h2><p>Present</p></div>
+    <div class="stat-chip red"><h2 id="statAbsent">0</h2><p>Auto Absent</p></div>
+    <div class="stat-chip blue"><h2 id="statTotal">0</h2><p>Scanned</p></div>
+</div>
+
+<!-- RESULT DISPLAY -->
+<div class="result-card" id="resultCard">
+    <div class="result-icon" id="resultIcon">✅</div>
+    <div class="result-name" id="resultName">—</div>
+    <div class="result-msg"  id="resultMsg">—</div>
+    <div class="result-badge" id="resultBadge">—</div>
+</div>
+
+<!-- QR SCANNER -->
+<div class="scanner-wrap">
+    <div class="scanner-label"><i class="fa-solid fa-qrcode"></i> &nbsp;Point camera at cadet's QR</div>
+    <div id="reader"></div>
+</div>
+
+<!-- SCAN LOG -->
+<div class="log-section">
+    <div class="log-label"><i class="fa-solid fa-list-check"></i> &nbsp;Scan Log</div>
+    <div class="log-list" id="logList">
+        <p style="font-size:.82rem;color:rgba(255,255,255,.3);text-align:center;padding:12px;">No scans yet. Start the session and begin scanning.</p>
+    </div>
+    <div class="log-count" id="logCount"></div>
+</div>
+
+<script>
+    let sessionActive = false;
+    let sessionToken  = null;
+    let presentCount  = 0;
+    let scannedCount  = 0;
+    let html5QrCode   = null;
+    let lastScan      = '';
+    let lastScanTime  = 0;
+
+    // Set date in header
+    const now = new Date();
+    document.getElementById('headerDate').innerText =
+        'AIT Pune · ' + now.toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+    // ── Check session on load ──
+    async function checkSession() {
+        try {
+            const res  = await fetch('/api/attendance/session');
+            const data = await res.json();
+            if (data.active) {
+                sessionActive  = true;
+                sessionToken   = data.session_token;
+                document.getElementById('sessionDot').classList.add('active');
+                document.getElementById('sessionStatusText').innerText = `Active Session · ${data.parade_type}`;
+                document.getElementById('tokenDisplay').innerHTML = `Token: <strong>${data.session_token}</strong>`;
+                document.getElementById('btnStart').disabled = true;
+                document.getElementById('btnClose').disabled = false;
+                startScanner();
+            } else {
+                document.getElementById('sessionStatusText').innerText = 'No active session — Start Fall-In first';
+                document.getElementById('tokenDisplay').innerText = 'Token: —';
+            }
+        } catch(e) {
+            document.getElementById('sessionStatusText').innerText = 'Server not reachable!';
+        }
+    }
+
+    // ── Start session ──
+    async function startSession() {
+        const paradeType = document.getElementById('paradeType').value;
+        try {
+            const res    = await fetch('/api/attendance/session/start', {
+                method: 'POST',
+                body: JSON.stringify({ parade_type: paradeType, started_by: 'Senior/ANO' }),
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const data = await res.json();
+            if (data.success) {
+                sessionActive = true;
+                sessionToken  = data.session_token;
+                document.getElementById('sessionDot').classList.add('active');
+                document.getElementById('sessionStatusText').innerText = `Active Session · ${paradeType}`;
+                document.getElementById('tokenDisplay').innerHTML = `Token: <strong>${data.session_token}</strong>`;
+                document.getElementById('btnStart').disabled = true;
+                document.getElementById('btnClose').disabled = false;
+                showResult('success', '🚩', 'FALL-IN STARTED', data.message, 'Scanner Ready');
+                startScanner();
+            }
+        } catch(e) { alert('Failed to start session. Is the server running?'); }
+    }
+
+    // ── Close session ──
+    async function closeSession() {
+        if (!confirm('Close Fall-In? All cadets who did NOT scan will be marked ABSENT automatically.')) return;
+        try {
+            const res  = await fetch('/api/attendance/session/close', {
+                method: 'POST', body: JSON.stringify({}), headers: { 'Content-Type': 'application/json' }
+            });
+            const data = await res.json();
+            if (data.success) {
+                sessionActive = false;
+                document.getElementById('sessionDot').classList.remove('active');
+                document.getElementById('sessionStatusText').innerText = 'Session Closed';
+                document.getElementById('btnStart').disabled = false;
+                document.getElementById('btnClose').disabled = true;
+                document.getElementById('statAbsent').innerText = data.message.match(/\d+/)?.[0] || '—';
+                showResult('warning', '🏁', 'FALL-IN CLOSED', data.message, 'Attendance Saved');
+                if (html5QrCode) html5QrCode.stop().catch(()=>{});
+            }
+        } catch(e) { alert('Failed to close session.'); }
+    }
+
+    // ── Start QR scanner ──
+    function startScanner() {
+        html5QrCode = new Html5Qrcode("reader");
+        html5QrCode.start(
+            { facingMode: "environment" },
+            { fps: 8, qrbox: { width: 240, height: 240 } },
+            onScanSuccess,
+            () => {}
+        ).catch(err => {
+            document.getElementById('sessionStatusText').innerText = 'Camera permission denied!';
+        });
+    }
+
+    // ── On QR Scan ──
+    async function onScanSuccess(qrText) {
+        const now = Date.now();
+        // Debounce — ignore same QR within 4 seconds
+        if (qrText === lastScan && now - lastScanTime < 4000) return;
+        lastScan     = qrText;
+        lastScanTime = now;
+
+        try {
+            const res  = await fetch('/api/attendance/qr-scan', {
+                method: 'POST',
+                body: JSON.stringify({ qr_data: qrText }),
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                if (data.already_marked) {
+                    showResult('warning', '⚠️', data.cadet_name, data.message, 'Already Marked');
+                } else {
+                    presentCount++;
+                    scannedCount++;
+                    document.getElementById('statPresent').innerText = presentCount;
+                    document.getElementById('statTotal').innerText   = scannedCount;
+                    showResult('success', '✅', data.cadet_name, `Reg: ${data.reg_no}`, 'PRESENT');
+                    addLog(data.cadet_name, data.reg_no, true);
+                }
+            } else {
+                scannedCount++;
+                document.getElementById('statTotal').innerText = scannedCount;
+                showResult('error', '❌', 'SCAN FAILED', data.message, 'Error');
+            }
+        } catch(e) {
+            showResult('error', '❌', 'SERVER ERROR', 'Could not connect to server.', 'Retry');
+        }
+    }
+
+    // ── Show result card ──
+    function showResult(type, icon, name, msg, badge) {
+        const card = document.getElementById('resultCard');
+        card.className = 'result-card ' + type;
+        document.getElementById('resultIcon').innerText  = icon;
+        document.getElementById('resultName').innerText  = name;
+        document.getElementById('resultMsg').innerText   = msg;
+        document.getElementById('resultBadge').innerText = badge;
+        // Auto-hide after 3.5s
+        clearTimeout(window._resultTimer);
+        window._resultTimer = setTimeout(() => { card.style.display = 'none'; }, 3500);
+    }
+
+    // ── Add to log ──
+    function addLog(name, reg, present) {
+        const list = document.getElementById('logList');
+        const time = new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+        const firstChild = list.querySelector('p');
+        if (firstChild) firstChild.remove();
+        const item = document.createElement('div');
+        item.className = 'log-item' + (present ? '' : ' absent-log');
+        item.innerHTML = `<span class="log-item-name">${present?'✅':'❌'} ${name} <span style="color:rgba(255,255,255,.4);font-weight:400;">(${reg})</span></span><span class="log-item-time">${time}</span>`;
+        list.insertBefore(item, list.firstChild);
+        document.getElementById('logCount').innerText = `${scannedCount} scans recorded this session`;
+    }
+
+    // Init
+    checkSession();
+</script>
+</body>
+</html>

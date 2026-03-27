@@ -1,0 +1,675 @@
+127.0.0.1 - - [27/Mar/2026 20:56:06] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:56:11] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:56:19] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:05] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:05] "GET /dashboard.html HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 20:57:05] "GET /api/attendance/session HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:05] "GET /api/attendance?email=verify@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:05] "GET /api/admin/data HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:05] "GET /api/notices HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:05] "GET /api/cadet/enquiries?email=verify@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:21] "POST /api/enquiry HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:21] "GET /api/cadet/enquiries?email=verify@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:35] "GET /api/schedules HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:35] "GET /api/activities HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:35] "GET /api/gallery HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:55] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:57:55] "GET /admin.html HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 20:58:04] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:58:23] "POST /api/admin/enquiry/action HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 20:58:23] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:00:38] "GET /admin.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /admin.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51231)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 391, in do_GET
+    super().do_GET()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 664, in do_GET
+    f = self.send_head()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 759, in send_head
+    self.end_headers()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 536, in end_headers
+    self.flush_headers()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 540, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /index.html HTTP/1.1" 304 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51232)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 391, in do_GET
+    super().do_GET()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 664, in do_GET
+    f = self.send_head()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 750, in send_head
+    self.end_headers()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 536, in end_headers
+    self.flush_headers()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 540, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /admin.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51261)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 391, in do_GET
+    super().do_GET()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 664, in do_GET
+    f = self.send_head()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 759, in send_head
+    self.end_headers()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 536, in end_headers
+    self.flush_headers()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 540, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /dashboard.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51262)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 391, in do_GET
+    super().do_GET()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 664, in do_GET
+    f = self.send_head()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 759, in send_head
+    self.end_headers()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 536, in end_headers
+    self.flush_headers()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 540, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /index.html HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /drill_hq.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /director_hq.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /api/schedules HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /api/activities HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:18] "GET /api/gallery HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:31] "GET /api/attendance/session HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:32] "GET /api/admin/data HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:32] "GET /api/admin/data HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:33] "GET /admin.html HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:05:35] "GET /api/attendance/session HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:36] "GET /api/admin/data HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:05:40] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:06:07] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:06:07] "GET /admin.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51317)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 391, in do_GET
+    super().do_GET()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 667, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 867, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 208, in copyfileobj
+    fdst_write(buf)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:08:17] "GET /dashboard.html HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51325)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 391, in do_GET
+    super().do_GET()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 667, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 867, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 208, in copyfileobj
+    fdst_write(buf)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:08:17] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:17] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:17] "GET /dashboard.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:17] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:17] "GET /api/attendance/session HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:17] "GET /api/attendance?email=verify@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:17] "GET /api/admin/data HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:17] "GET /api/notices HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:17] "GET /api/cadet/enquiries?email=verify@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:19] "GET /dashboard.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:19] "GET /api/attendance/session HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:19] "GET /api/attendance?email=testcadet101@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:19] "GET /api/admin/data HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:19] "GET /api/notices HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:19] "GET /api/cadet/enquiries?email=testcadet101@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:32] "POST /api/enquiry HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:34] "GET /api/cadet/enquiries?email=testcadet101@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:43] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:43] "GET /styles.css HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:08:43] "GET /ano.png HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:08:43] "GET /director_hq.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:08:43] "GET /drill_hq.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:08:43] "GET /api/schedules HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:43] "GET /api/activities HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:43] "GET /api/gallery HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:50] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:50] "GET /admin.html HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:54] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:55] "POST /api/admin/enquiry/action HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:55] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:56] "POST /api/enquiry HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:56] "GET /api/cadet/enquiries?email=verify@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:08:58] "GET /dashboard.html HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:09:22] "GET /api/attendance/session HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51412)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:09:24] "GET /api/schedules HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:10:07] "POST /api/login HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51424)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51425)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51426)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51427)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51428)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51436)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51437)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51438)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51439)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51440)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51441)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:10:07] "GET /admin.html HTTP/1.1" 304 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51443)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51445)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51446)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:10:19] "GET /api/attendance/session HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51453)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51462)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51478)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:12:47] "GET /admin.html HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:13:01] "GET /api/attendance/session HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51534)
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 316, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 347, in process_request
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/syedabrarahmed/Desktop/NCC Website/server.py", line 287, in do_POST
+    c.execute('INSERT INTO att_sessions (session_date, session_token, parade_type, closed, started_at) VALUES (?, ?, ?, 0, ?)',
+sqlite3.IntegrityError: UNIQUE constraint failed: att_sessions.session_date
+----------------------------------------
+127.0.0.1 - - [27/Mar/2026 21:13:55] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:14:11] "POST /api/admin/enquiry/action HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:14:11] "GET /api/admin/enquiries HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:14:26] "GET /api/schedules HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:14:26] "GET /api/activities HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:14:26] "GET /api/gallery HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:15:13] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:15:13] "GET /dashboard.html HTTP/1.1" 304 -
+127.0.0.1 - - [27/Mar/2026 21:15:13] "GET /api/attendance/session HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:15:13] "GET /api/attendance?email=verify@ncc.in HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:15:13] "GET /api/admin/data HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:15:13] "GET /api/notices HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:15:13] "GET /api/cadet/enquiries?email=verify@ncc.in HTTP/1.1" 200 -
